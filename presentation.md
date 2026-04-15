@@ -1,27 +1,27 @@
 ````carousel
-# Slayd 1: Logistikada Blockchain Zaruriyati
-Assalomu alaykum! **8-Topshiriq: LogisticsChain** loyihasi taqdimotiga xush kelibsiz.
+# Slayd 1: Ko'chmas Mulk Bozorida Inqilob
+Assalomu alaykum! **9-Topshiriq: RealEstateChain** loyihasi taqdimotiga xush kelibsiz.
 
-**Muammo:** Mahsulotlar yo'lda almashib qolishi, soxtalashtirilishi yoki qayerda ekanligi noma'lumligi.
-**Yechim:** Har bir harakatni blokcheynda muhrlash orqali 100% shaffoflikka erishish.
-
-<!-- slide -->
-# Slayd 2: Tizim Qanday Ishlaydi?
-Loyiha 3 ta asosiy bo'g'indan iborat:
-
-1. **Zavod:** Mahsulotni yaratadi.
-2. **Logistika:** Mahsulotni manzilma-manzil o'tkazadi va blokcheynni yangilaydi.
-3. **Audit:** Iste'molchi mahsulotni qo'liga olgach, uning qaysi zavoddan va qaysi yo'llar bilan kelganini tekshiradi.
+**Muammo:** Hujjatlarni qalbakilashtirish, mulkiy nizolar va savdo jarayonining juda sekinligi.
+**Yechim:** Blokcheyn orqali har bir kadastr ma'lumotining haqiqiyligini 100% kafolatlash.
 
 <!-- slide -->
-# Slayd 3: Texnik Imkoniyatlar
-- **Ownership Transfer:** Egalik huquqi qog'ozlarda emas, kriptografik imzolar orqali blokcheynda o'tadi.
-- **Audit Log:** Har bir manzil o'zgarishi `productHistory` massiviga abadiy yoziladi.
-- **Security:** Hozirgi egasidan boshqa hech kim mahsulot statusini yangilashga huquqi yo'q.
+# Slayd 2: Tizimning Ishlash Mexanizmi
+Loyiha 3 ta asosiy jarayonni o'z ichiga oladi:
+
+1. **Ro'yxatdan o'tish:** Mulk egasi kadastr xeshini blokcheynga yozadi.
+2. **Egalikni Tasdiqlash:** Ishonchli egalik huquqi blokcheyn adresiga bog'lanadi.
+3. **Savdo:** Mulk bir odamning hamyonidan boshqasiga tranzaksiya orqali o'tadi.
 
 <!-- slide -->
-# Slayd 4: Yakuniy Xulosa
-LogisticsChain — bu ta'minot zanjirini raqamli va ishonchli asrga olib chiquvchi yechimdir.
+# Slayd 3: Texnik Ustunliklar
+- **Audit History:** Mulkning "tug'ilishidan" boshlab barcha sotuvlar tarixi saqlanadi.
+- **Permission System:** Maxfiy hujjatlarni hamma ko'ra olmaydi, faqat ruxsat berilganlargina kira oladi.
+- **Trustless Sales:** Sotuvchi va xaridor o'rtasida ishonch shart emas, chunki Smart Kontrakt hamma narsani nazorat qiladi.
+
+<!-- slide -->
+# Slayd 4: Kelajak va Yakun
+RealEstateChain — bu uylarimizni kelajakda xavfsiz sotishning eng qulay yo'lidir.
 
 *E'tiboringiz uchun rahmat!*
 ````

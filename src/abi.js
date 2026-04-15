@@ -2,19 +2,14 @@ export const contractABI = [
 	{
 		"inputs": [
 			{
-				"internalType": "string",
-				"name": "_name",
-				"type": "string"
-			},
-			{
-				"internalType": "string",
-				"name": "_initialLocation",
-				"type": "string"
+				"internalType": "uint256",
+				"name": "_id",
+				"type": "uint256"
 			}
 		],
-		"name": "createProduct",
+		"name": "buyProperty",
 		"outputs": [],
-		"stateMutability": "nonpayable",
+		"stateMutability": "payable",
 		"type": "function"
 	},
 	{
@@ -26,11 +21,11 @@ export const contractABI = [
 			},
 			{
 				"internalType": "address",
-				"name": "_newOwner",
+				"name": "_user",
 				"type": "address"
 			}
 		],
-		"name": "transferOwnership",
+		"name": "grantDocumentAccess",
 		"outputs": [],
 		"stateMutability": "nonpayable",
 		"type": "function"
@@ -43,17 +38,35 @@ export const contractABI = [
 				"type": "uint256"
 			},
 			{
-				"internalType": "uint8",
-				"name": "_status",
-				"type": "uint8"
-			},
+				"internalType": "uint256",
+				"name": "_price",
+				"type": "uint256"
+			}
+		],
+		"name": "listForSale",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
 			{
 				"internalType": "string",
 				"name": "_location",
 				"type": "string"
+			},
+			{
+				"internalType": "uint8",
+				"name": "_type",
+				"type": "uint8"
+			},
+			{
+				"internalType": "string",
+				"name": "_docHash",
+				"type": "string"
 			}
 		],
-		"name": "updateStatus",
+		"name": "registerProperty",
 		"outputs": [],
 		"stateMutability": "nonpayable",
 		"type": "function"
@@ -66,24 +79,43 @@ export const contractABI = [
 				"type": "uint256"
 			}
 		],
-		"name": "getProductHistory",
+		"name": "getDocumentHash",
+		"outputs": [
+			{
+				"internalType": "string",
+				"name": "",
+				"type": "string"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "uint256",
+				"name": "_id",
+				"type": "uint256"
+			}
+		],
+		"name": "getPropertyHistory",
 		"outputs": [
 			{
 				"components": [
 					{
 						"internalType": "address",
-						"name": "owner",
+						"name": "from",
 						"type": "address"
 					},
 					{
-						"internalType": "uint8",
-						"name": "status",
-						"type": "uint8"
+						"internalType": "address",
+						"name": "to",
+						"type": "address"
 					},
 					{
-						"internalType": "string",
-						"name": "location",
-						"type": "string"
+						"internalType": "uint256",
+						"name": "price",
+						"type": "uint256"
 					},
 					{
 						"internalType": "uint256",
@@ -91,7 +123,7 @@ export const contractABI = [
 						"type": "uint256"
 					}
 				],
-				"internalType": "struct SupplyChain.AuditTrail[]",
+				"internalType": "struct RealEstate.SaleHistory[]",
 				"name": "",
 				"type": "tuple[]"
 			}
@@ -107,54 +139,47 @@ export const contractABI = [
 				"type": "uint256"
 			}
 		],
-		"name": "verifyProduct",
+		"name": "properties",
 		"outputs": [
 			{
-				"components": [
-					{
-						"internalType": "uint256",
-						"name": "id",
-						"type": "uint256"
-					},
-					{
-						"internalType": "string",
-						"name": "name",
-						"type": "string"
-					},
-					{
-						"internalType": "address",
-						"name": "manufacturer",
-						"type": "address"
-					},
-					{
-						"internalType": "address",
-						"name": "currentOwner",
-						"type": "address"
-					},
-					{
-						"internalType": "uint8",
-						"name": "status",
-						"type": "uint8"
-					},
-					{
-						"internalType": "string",
-						"name": "location",
-						"type": "string"
-					},
-					{
-						"internalType": "uint256",
-						"name": "timestamp",
-						"type": "uint256"
-					}
-				],
-				"internalType": "struct SupplyChain.Product",
-				"name": "",
-				"type": "tuple"
+				"internalType": "uint256",
+				"name": "id",
+				"type": "uint256"
+			},
+			{
+				"internalType": "string",
+				"name": "location",
+				"type": "string"
+			},
+			{
+				"internalType": "uint8",
+				"name": "propertyType",
+				"type": "uint8"
+			},
+			{
+				"internalType": "address payable",
+				"name": "currentOwner",
+				"type": "address"
+			},
+			{
+				"internalType": "uint256",
+				"name": "price",
+				"type": "uint256"
 			},
 			{
 				"internalType": "bool",
-				"name": "",
+				"name": "isForSale",
 				"type": "bool"
+			},
+			{
+				"internalType": "string",
+				"name": "documentHash",
+				"type": "string"
+			},
+			{
+				"internalType": "uint256",
+				"name": "registrationDate",
+				"type": "uint256"
 			}
 		],
 		"stateMutability": "view",
@@ -162,4 +187,4 @@ export const contractABI = [
 	}
 ];
 
-export const contractAddress = "0xYourLogisticsContractAddressHere";
+export const contractAddress = "0xYourRealEstateContractAddressHere";

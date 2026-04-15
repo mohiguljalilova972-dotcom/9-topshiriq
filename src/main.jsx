@@ -23,8 +23,8 @@ const sepolia = {
 }
 
 const metadata = {
-  name: 'LogisticsChain',
-  description: 'Blockchain Logistics & Supply Chain Tracker',
+  name: 'RealEstateChain',
+  description: 'Blockchain Real Estate Transaction System',
   url: 'https://mohigul.uz',
   icons: ['https://avatars.githubusercontent.com/u/37784886']
 }
