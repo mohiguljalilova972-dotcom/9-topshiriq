@@ -4,10 +4,8 @@ import App from './App.jsx'
 import './styles.css'
 import { createWeb3Modal, defaultConfig } from '@web3modal/ethers/react'
 
-// 1. Get projectId
-const projectId = 'YOUR_PROJECT_ID' // User can replace this
+const projectId = 'b59a64f7c00f723908f0a3587b1c19d4' // Demo Project ID
 
-// 2. Set chains
 const mainnet = {
   chainId: 1,
   name: 'Ethereum',
@@ -24,12 +22,11 @@ const sepolia = {
   rpcUrl: 'https://rpc.ankr.com/eth_sepolia'
 }
 
-// 3. Create modal
 const metadata = {
-  name: 'Medical Blockchain',
-  description: 'Secure Medical Records on Blockchain',
-  url: 'https://mywebsite.com',
-  icons: ['https://avatars.mywebsite.com/']
+  name: 'EduChain',
+  description: 'Blockchain Diploma Verification System',
+  url: 'https://mohigul.uz',
+  icons: ['https://avatars.githubusercontent.com/u/37784886']
 }
 
 createWeb3Modal({

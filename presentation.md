@@ -1,34 +1,35 @@
 ````carousel
-# Slayd 1: Loyiha Maqsadi
-Assalomu alaykum! **6-Topshiriq: Web3 Tibbiyot Tizimi** taqdimotiga xush kelibsiz.
+# Slayd 1: Loyiha Umumiy Tavsifi
+Assalomu alaykum! **7-Topshiriq: EduChain** loyihasiga xush kelibsiz.
 
-**Muammo:** An'anaviy tizimlarda shaxsiy tibbiy ma'lumotlar xavfsiz emas va bemor ularni nazorat qila olmaydi.
-**Yechim:** Blokcheyn orqali bemor o'z ma'lumotlarining yagona egasiga aylanadi.
+**G'oya:** Qog'oz ko'rinishidagi diplomlarning soxtalashtirilishini to'xtatish va tekshirish jarayonini 100% raqamlashtirish.
 
-<!-- slide -->
-# Slayd 2: Smart Kontrakt Logikasi
-`MedicalRecord.sol` kontrakti quyidagi ustunlarga tayanadi:
-
-1. **Struktura:** Bemor xaritasi (`struct`) daxlsiz saqlanadi.
-2. **Access Control:** `authorizedDoctors` mapping orqali dunyo miqyosidagi nazorat.
-3. **Audit:** Har bir hodisa blokcheynda `emit` qilinadi.
+**Qadriyat:** Ish beruvchi Bitiruvchining diplomini blokcheyn orqali 1 soniyada tasdiqlay oladi.
 
 <!-- slide -->
-# Slayd 3: Foydalanuvchi Interfeysi (UX)
-DApp interfeysi oq va ko'k (tibbiy) ranglarda, zamonaviy **Inter** shriftida ishlaydi.
+# Slayd 2: Tizim Arxitekturasi
+**Smart Kontrakt (Backend):**
+- `registry`: Barcha berilgan diplomlar ro'yxati.
+- `permissions`: Universitetlarni ro'yxatga olish.
+- `mapping`: Talaba adreslarini diplomlar bilan bog'lash.
 
-- **Bemor oynasi:** Shifokorlarga ruxsat berish/olish.
-- **Shifokor oynasi:** Yangi muolaja qo'shish.
-- **Monitoring:** Barcha tashxislar tarixi.
-- **Dori tekshiruvi:** Kontroldagi dori vositalari bazasi bilan aloqa.
+**Frontend (Kliyent):**
+- University Dashboard (Admin)
+- Public Verification Page (Audit)
+- Student Profile (Personal)
 
 <!-- slide -->
-# Slayd 4: Xulosa va Deploy
-Loyiha muvaffaqiyatli ravishda GitHub'ga joylandi.
+# Slayd 3: Texnik Imkoniyatlar
+- **ERC-721ga o'xshash mantiq:** Har bir diplom unikaldir.
+- **Data Integrity:** Ma'lumot blokcheynga tushganidan so'ng, hatto universitet ham uni o'chirib yubora olmaydi.
+- **Transparency:** Kim qachon diplom berganini tranzaksiyalar tarixidan ko'rish mumkin.
 
-**Kelajak rejalar:**
-- Farmatsevtika kompaniyalari bilan integratsiya.
-- Bemorlarga tokenlar orqali rag'batlantirish tizimi.
+<!-- slide -->
+# Slayd 4: Jonli Demo va Yakun
+Bugun biz real vaqtda:
+- Yangi diplom "Mint" qildik.
+- ID orqali uni blokcheyndan qidirib topdik.
+- Talaba profilida ularni namoyish etdik.
 
 *E'tiboringiz uchun rahmat!*
 ````

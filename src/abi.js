@@ -3,7 +3,20 @@ export const contractABI = [
 		"inputs": [
 			{
 				"internalType": "address",
-				"name": "_doctor",
+				"name": "_university",
+				"type": "address"
+			}
+		],
+		"name": "addUniversity",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "address",
+				"name": "_employer",
 				"type": "address"
 			}
 		],
@@ -16,11 +29,31 @@ export const contractABI = [
 		"inputs": [
 			{
 				"internalType": "address",
-				"name": "_doctor",
+				"name": "_student",
 				"type": "address"
+			},
+			{
+				"internalType": "string",
+				"name": "_studentName",
+				"type": "string"
+			},
+			{
+				"internalType": "string",
+				"name": "_uniName",
+				"type": "string"
+			},
+			{
+				"internalType": "string",
+				"name": "_degree",
+				"type": "string"
+			},
+			{
+				"internalType": "string",
+				"name": "_major",
+				"type": "string"
 			}
 		],
-		"name": "revokeAccess",
+		"name": "issueDiploma",
 		"outputs": [],
 		"stateMutability": "nonpayable",
 		"type": "function"
@@ -29,85 +62,134 @@ export const contractABI = [
 		"inputs": [
 			{
 				"internalType": "address",
-				"name": "_patient",
-				"type": "address"
-			},
-			{
-				"internalType": "string",
-				"name": "_diagnosis",
-				"type": "string"
-			},
-			{
-				"internalType": "string",
-				"name": "_treatment",
-				"type": "string"
-			}
-		],
-		"name": "addRecord",
-		"outputs": [],
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"inputs": [
-			{
-				"internalType": "address",
-				"name": "_patient",
+				"name": "_student",
 				"type": "address"
 			}
 		],
-		"name": "getRecords",
+		"name": "getStudentDiplomas",
 		"outputs": [
 			{
 				"components": [
 					{
-						"internalType": "string",
-						"name": "diagnosis",
-						"type": "string"
-					},
-					{
-						"internalType": "string",
-						"name": "treatmentORdrugs",
-						"type": "string"
-					},
-					{
 						"internalType": "uint256",
-						"name": "timestamp",
+						"name": "id",
 						"type": "uint256"
 					},
 					{
 						"internalType": "address",
-						"name": "doctor",
+						"name": "student",
+						"type": "address"
+					},
+					{
+						"internalType": "string",
+						"name": "studentName",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "universityName",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "degree",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "major",
+						"type": "string"
+					},
+					{
+						"internalType": "uint256",
+						"name": "issueDate",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bool",
+						"name": "isVerified",
+						"type": "bool"
+					},
+					{
+						"internalType": "address",
+						"name": "issuedBy",
 						"type": "address"
 					}
 				],
-				"internalType": "struct MedicalRecord.Record[]",
+				"internalType": "struct EduChain.Diploma[]",
 				"name": "",
 				"type": "tuple[]"
 			}
 		],
-		"stateMutability": "nonpayable",
+		"stateMutability": "view",
 		"type": "function"
 	},
 	{
 		"inputs": [
 			{
-				"internalType": "string",
-				"name": "_serialNumber",
-				"type": "string"
+				"internalType": "uint256",
+				"name": "_id",
+				"type": "uint256"
 			}
 		],
-		"name": "verifyMedicine",
+		"name": "verifyDiploma",
 		"outputs": [
 			{
-				"internalType": "bool",
+				"components": [
+					{
+						"internalType": "uint256",
+						"name": "id",
+						"type": "uint256"
+					},
+					{
+						"internalType": "address",
+						"name": "student",
+						"type": "address"
+					},
+					{
+						"internalType": "string",
+						"name": "studentName",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "universityName",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "degree",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "major",
+						"type": "string"
+					},
+					{
+						"internalType": "uint256",
+						"name": "issueDate",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bool",
+						"name": "isVerified",
+						"type": "bool"
+					},
+					{
+						"internalType": "address",
+						"name": "issuedBy",
+						"type": "address"
+					}
+				],
+				"internalType": "struct EduChain.Diploma",
 				"name": "",
-				"type": "bool"
+				"type": "tuple"
 			}
 		],
-		"stateMutability": "nonpayable",
+		"stateMutability": "view",
 		"type": "function"
 	}
 ];
 
-export const contractAddress = "0xYourMedicalContractAddressHere";
+export const contractAddress = "0xYourEduContractAddressHere";

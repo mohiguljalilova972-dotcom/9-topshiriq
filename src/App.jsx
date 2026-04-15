@@ -7,157 +7,126 @@ function App() {
   const { address, isConnected } = useWeb3ModalAccount()
   const { walletProvider } = useWeb3ModalProvider()
 
-  const [doctorAddr, setDoctorAddr] = useState('')
-  const [patientAddr, setPatientAddr] = useState('')
-  const [diagnosis, setDiagnosis] = useState('')
-  const [treatment, setTreatment] = useState('')
-  const [records, setRecords] = useState([])
-  const [medSerial, setMedSerial] = useState('')
+  const [studentAddr, setStudentAddr] = useState('')
+  const [studentName, setStudentName] = useState('')
+  const [uniName, setUniName] = useState('')
+  const [degree, setDegree] = useState('')
+  const [major, setMajor] = useState('')
+  
+  const [diplomaId, setDiplomaId] = useState('')
+  const [verifiedDip, setVerifiedDip] = useState(null)
+  const [studentDiplomas, setStudentDiplomas] = useState([])
+  
   const [status, setStatus] = useState({ type: '', msg: '' })
 
-  const showStatus = (type, msg) => {
-    setStatus({ type, msg })
-    if (type !== 'pending') {
-      setTimeout(() => setStatus({ type: '', msg: '' }), 5000)
-    }
-  }
-
-  async function getContract(withSigner = false) {
+  const getContract = async (withSigner = false) => {
     if (!walletProvider) return null
     const provider = new BrowserProvider(walletProvider)
-    if (withSigner) {
-      const signer = await provider.getSigner()
-      return new Contract(contractAddress, contractABI, signer)
-    }
-    return new Contract(contractAddress, contractABI, provider)
+    return new Contract(contractAddress, contractABI, withSigner ? await provider.getSigner() : provider)
   }
 
-  const grantAccess = async () => {
+  const notify = (type, msg) => {
+    setStatus({ type, msg })
+    if (type !== 'loading') setTimeout(() => setStatus({ type: '', msg: '' }), 6000)
+  }
+
+  // Universitet uchun: Diplom berish
+  const issueDiploma = async () => {
     try {
-      showStatus('pending', 'Ruxsat berilmoqda...')
+      notify('loading', 'Blokcheyn orqali diplom berilmoqda...')
       const contract = await getContract(true)
-      const tx = await contract.grantAccess(doctorAddr)
+      const tx = await contract.issueDiploma(studentAddr, studentName, uniName, degree, major)
       await tx.wait()
-      showStatus('success', 'Shifokorga ruxsat berildi!')
+      notify('success', 'Diplom muvaffaqiyatli saqlandi!')
+      setStudentAddr(''); setStudentName('')
+    } catch (err) { notify('error', err.message) }
+  }
+
+  // Tekshirish: ID orqali
+  const verifyDiploma = async () => {
+    try {
+      notify('loading', 'Diplom tekshirilmoqda...')
+      const contract = await getContract(false)
+      const data = await contract.verifyDiploma(diplomaId)
+      setVerifiedDip(data)
+      notify('success', 'Diplom ma\'lumotlari yuklandi!')
     } catch (err) {
-      showStatus('error', err.message)
+      setVerifiedDip(null)
+      notify('error', 'Bunday ID topilmadi!')
     }
   }
 
-  const addRecord = async () => {
+  // Talaba uchun: O'z profilini ko'rish
+  const loadMyDiplomas = async () => {
     try {
-      showStatus('pending', 'Ma\'lumot kiritilmoqda...')
+      notify('loading', 'Diplomlaringiz yuklanmoqda...')
       const contract = await getContract(true)
-      const tx = await contract.addRecord(patientAddr, diagnosis, treatment)
-      await tx.wait()
-      showStatus('success', 'Tashxis saqlandi!')
-      setDiagnosis(''); setTreatment('')
-    } catch (err) {
-      showStatus('error', err.message)
-    }
-  }
-
-  const fetchRecords = async () => {
-    try {
-      showStatus('pending', 'Ma\'lumotlar yuklanmoqda...')
-      const contract = await getContract(true)
-      const data = await contract.getRecords(patientAddr || address)
-      setRecords(data)
-      showStatus('success', 'Ma\'lumotlar yangilandi')
-    } catch (err) {
-      showStatus('error', err.message)
-    }
-  }
-
-  const verifyMed = async () => {
-    try {
-      showStatus('pending', 'Dori tekshirilmoqda...')
-      const contract = await getContract(true)
-      const isValid = await contract.verifyMedicine.staticCall(medSerial)
-      showStatus(isValid ? 'success' : 'error', isValid ? 'Dori haqiqiy!' : 'Dori topilmadi yoki qalbakilashtirilgan!')
-    } catch (err) {
-      showStatus('error', err.message)
-    }
+      const data = await contract.getStudentDiplomas(address)
+      setStudentDiplomas(data)
+      notify('success', 'Ma\'lumotlar yangilandi!')
+    } catch (err) { notify('error', err.message) }
   }
 
   return (
-    <div className="app-container">
+    <div className="container">
       <header>
-        <div className="logo">🏥 Medical Blockchain</div>
+        <div className="brand">🎓 EduChain Verify</div>
         <w3m-button />
       </header>
 
-      {status.msg && (
-        <div className={`status-msg status-${status.type}`}>{status.msg}</div>
-      )}
+      {status.msg && <div className={`status status-${status.type}`}>{status.msg}</div>}
 
-      <div className="grid">
-        {/* Bemor Bo'limi */}
+      <div className="dashboard">
+        {/* University Portal */}
         <div className="card">
-          <h2>🔐 Ruxsatlarni Boshqarish</h2>
-          <div className="form-group">
-            <label>Shifokor Hamyon Adresi</label>
-            <input value={doctorAddr} onChange={e => setDoctorAddr(e.target.value)} placeholder="0x..." />
-          </div>
-          <div style={{ display: 'flex', gap: '1rem' }}>
-            <button onClick={grantAccess}>Ruxsat Berish</button>
-            <button className="secondary" onClick={async () => {
-                 try {
-                  showStatus('pending', 'Ruxsat bekor qilinmoqda...')
-                  const contract = await getContract(true)
-                  const tx = await contract.revokeAccess(doctorAddr)
-                  await tx.wait()
-                  showStatus('success', 'Ruxsat bekor qilindi!')
-                } catch (err) { showStatus('error', err.message) }
-            }}>Bekor Qilish</button>
-          </div>
+          <h2>🏛 Universitet Portali</h2>
+          <input className="input-field" placeholder="Talaba Hamyon Adresi (0x...)" value={studentAddr} onChange={e => setStudentAddr(e.target.value)} />
+          <input className="input-field" placeholder="Talaba F.I.O" value={studentName} onChange={e => setStudentName(e.target.value)} />
+          <input className="input-field" placeholder="Oliy Ta'lim Muassasasi Nomi" value={uniName} onChange={e => setUniName(e.target.value)} />
+          <input className="input-field" placeholder="Daraja (Bakalavr, Magistr...)" value={degree} onChange={e => setDegree(e.target.value)} />
+          <input className="input-field" placeholder="Yo'nalish / Mutaxassislik" value={major} onChange={e => setMajor(e.target.value)} />
+          <button onClick={issueDiploma}>Diplomni Tasdiqlash va Yuborish</button>
         </div>
 
-        {/* Shifokor Bo'limi */}
+        {/* Global Verifier */}
         <div className="card">
-          <h2>📝 Yangi Tashxis Qo'shish</h2>
-          <div className="form-group">
-            <label>Bemor Adresi</label>
-            <input value={patientAddr} onChange={e => setPatientAddr(e.target.value)} placeholder="0x..." />
+          <h2>🔍 Diplomni Tekshirish</h2>
+          <p style={{fontSize: '0.875rem', color: '#64748b'}}>Diplom ID raqamini kiriting va uning haqiqiyligini tekshiring.</p>
+          <div style={{display: 'flex', gap: '0.5rem'}}>
+             <input className="input-field" placeholder="Diplom ID (masalan: 1)" value={diplomaId} onChange={e => setDiplomaId(e.target.value)} />
+             <button style={{width: '200px'}} onClick={verifyDiploma}>Tekshirish</button>
           </div>
-          <div className="form-group">
-            <label>Tashxis</label>
-            <textarea value={diagnosis} onChange={e => setDiagnosis(e.target.value)} />
-          </div>
-          <div className="form-group">
-            <label>Muolaja / Dorilar</label>
-            <textarea value={treatment} onChange={e => setTreatment(e.target.value)} />
-          </div>
-          <button onClick={addRecord}>Blokcheynga Saqlash</button>
+          
+          {verifiedDip && (
+            <div className="diploma-item" style={{background: '#f0fdf4', borderColor: '#22c55e'}}>
+              <div className="degree-title">{verifiedDip.degree} diplomi</div>
+              <div>Bitiruvchi: <strong>{verifiedDip.studentName}</strong></div>
+              <div>Muassasa: {verifiedDip.universityName}</div>
+              <div>Mutaxassislik: {verifiedDip.major}</div>
+              <div className="metadata">
+                <span>Vaqti: {new Date(Number(verifiedDip.issueDate) * 1000).toLocaleDateString()}</span>
+                <span style={{color: '#22c55e'}}>✅ TASDIQLANGAN</span>
+              </div>
+            </div>
+          )}
         </div>
 
-        {/* Ma'lumotlarni o'qish */}
-        <div className="card" style={{ gridColumn: 'span 2' }}>
-          <h2>📜 Tibbiy Tarix (Audit)</h2>
-          <div className="form-group" style={{ display: 'flex', gap: '1rem' }}>
-            <input value={patientAddr} onChange={e => setPatientAddr(e.target.value)} placeholder="Bemor adresini kiriting..." />
-            <button style={{ width: '200px' }} onClick={fetchRecords}>Yuklash</button>
-          </div>
-          <div className="records-list">
-            {records.map((r, i) => (
-              <div key={i} className="record-item">
-                <div><strong>Tashxis:</strong> {r.diagnosis}</div>
-                <div><strong>Muolaja:</strong> {r.treatmentORdrugs}</div>
-                <div className="record-meta">
-                  Kiritildi: {new Date(Number(r.timestamp) * 1000).toLocaleString()} | Shifokor: {r.doctor}
+        {/* Student View */}
+        <div className="card" style={{gridColumn: 'span 2'}}>
+          <h2>👤 Mening Diplomlarim</h2>
+          <button className="accent" onClick={loadMyDiplomas}>Shaxsiy Diplomlarni Yuklash</button>
+          
+          <div style={{marginTop: '1.5rem'}}>
+            {studentDiplomas.map((d, i) => (
+              <div key={i} className="diploma-item">
+                <div style={{display: 'flex', justifyContent: 'space-between'}}>
+                   <div className="degree-title">{d.degree}</div>
+                   <div style={{color: '#64748b'}}>ID: {d.id.toString()}</div>
                 </div>
+                <div>Universitet: <strong>{d.universityName}</strong></div>
+                <div>Mutaxassislik: {d.major}</div>
               </div>
             ))}
-            {records.length === 0 && <p style={{ textAlign: 'center' }}>Ma'lumotlar yo'q</p>}
-          </div>
-        </div>
-
-        {/* Dori Tekshirish */}
-        <div className="card" style={{ gridColumn: 'span 2' }}>
-          <h2>💊 Dorining Haqiqiyligini Tekshirish</h2>
-          <div className="form-group" style={{ display: 'flex', gap: '1rem' }}>
-            <input value={medSerial} onChange={e => setMedSerial(e.target.value)} placeholder="Dori seriya raqami (masalan: MED-001-XYZ)" />
-            <button style={{ width: '200px' }} onClick={verifyMed}>Tekshirish</button>
           </div>
         </div>
       </div>
