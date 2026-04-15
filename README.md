@@ -1,20 +1,21 @@
-# EduChain - Blockchain Diploma Verification System (7-Topshiriq)
+# LogisticsChain - Blockchain Supply Chain Tracker (8-Topshiriq)
 
-Ushbu loyiha ta'lim muassasalari va bitiruvchilar uchun diplomlarni blokcheyndan ro'yxatdan o'tkazish va ularning haqiqiyligini tekshirish tizimi hisoblanadi.
+Ushbu loyiha mahsulotlarning ishlab chiqaruvchidan iste'molchigacha bo'lgan butun yo'lini blokcheyn orqali shaffof kuzatish imkonini beradi.
 
 ## Asosiy Funksiyalar
-1. **Universitet Portali:** Tasdiqlangan universitetlar talabalar uchun yangi diplom/sertifikatlarni blokcheynga yozadi.
-2. **Global Verifikatsiya:** Har bir diplomning o'ziga xos ID raqami bor, uni istalgan odam (ish beruvchi) tizim orqali tekshira oladi.
-3. **Talaba Profili:** Talaba o'zining barcha yutuqlarini hamyon ulanishi orqali bir joyda ko'radi.
-4. **Xavfsizlik:** Ma'lumotlar blokcheynda saqlangani sababli ularni o'zgartirish yoki soxtalashtirish imkonsiz.
+- **Product Entry:** Ishlab chiqaruvchi mahsulotni blokcheynga birinchi marta kiritadi.
+- **Ownership Transfer:** Mahsulotning egasini o'zgartirish (Ishlab chiqaruvchi -> Distribyutor -> Sotuvchi).
+- **Real-time Status:** Mahsulot qayerdaligi va uning holati (InTransit, Delivered va h.k.) real vaqtda yangilanadi.
+- **Audit Trail:** Mahsulotning butun tarixi Blokcheynda o'zgarmas holda saqlanadi.
+- **Verification:** Mahsulot ID raqami orqali uning haqiqiy ekanligini istalgan odam tekshira oladi.
 
-## Texnologiyalar
-- **Smart Contract:** Solidity (`contracts/EduChain.sol`)
+## Texnologik Stack
+- **Smart Contract:** Solidity (`SupplyChain.sol`)
 - **Frontend:** React + Vite
-- **Web3 Integratsiya:** Ethers.js v6, Web3Modal
+- **Web3:** Ethers.js v6, Web3Modal
 - **Host:** GitHub Pages
 
 ## Qanday ishga tushiriladi?
-1. Remix orqali `EduChain.sol` ni deploy qiling.
-2. Kontrakt manzilini `src/abi.js` dagi `contractAddress` ga joylang.
+1. Remix orqali `SupplyChain.sol` ni deploy qiling.
+2. Kontrakt manzilini `src/abi.js` dagi `contractAddress` ga qo'ying.
 3. `npm install` va `npm run dev` buyruqlarini bering.

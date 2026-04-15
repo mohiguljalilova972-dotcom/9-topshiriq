@@ -1,35 +1,27 @@
 ````carousel
-# Slayd 1: Loyiha Umumiy Tavsifi
-Assalomu alaykum! **7-Topshiriq: EduChain** loyihasiga xush kelibsiz.
+# Slayd 1: Logistikada Blockchain Zaruriyati
+Assalomu alaykum! **8-Topshiriq: LogisticsChain** loyihasi taqdimotiga xush kelibsiz.
 
-**G'oya:** Qog'oz ko'rinishidagi diplomlarning soxtalashtirilishini to'xtatish va tekshirish jarayonini 100% raqamlashtirish.
-
-**Qadriyat:** Ish beruvchi Bitiruvchining diplomini blokcheyn orqali 1 soniyada tasdiqlay oladi.
+**Muammo:** Mahsulotlar yo'lda almashib qolishi, soxtalashtirilishi yoki qayerda ekanligi noma'lumligi.
+**Yechim:** Har bir harakatni blokcheynda muhrlash orqali 100% shaffoflikka erishish.
 
 <!-- slide -->
-# Slayd 2: Tizim Arxitekturasi
-**Smart Kontrakt (Backend):**
-- `registry`: Barcha berilgan diplomlar ro'yxati.
-- `permissions`: Universitetlarni ro'yxatga olish.
-- `mapping`: Talaba adreslarini diplomlar bilan bog'lash.
+# Slayd 2: Tizim Qanday Ishlaydi?
+Loyiha 3 ta asosiy bo'g'indan iborat:
 
-**Frontend (Kliyent):**
-- University Dashboard (Admin)
-- Public Verification Page (Audit)
-- Student Profile (Personal)
+1. **Zavod:** Mahsulotni yaratadi.
+2. **Logistika:** Mahsulotni manzilma-manzil o'tkazadi va blokcheynni yangilaydi.
+3. **Audit:** Iste'molchi mahsulotni qo'liga olgach, uning qaysi zavoddan va qaysi yo'llar bilan kelganini tekshiradi.
 
 <!-- slide -->
 # Slayd 3: Texnik Imkoniyatlar
-- **ERC-721ga o'xshash mantiq:** Har bir diplom unikaldir.
-- **Data Integrity:** Ma'lumot blokcheynga tushganidan so'ng, hatto universitet ham uni o'chirib yubora olmaydi.
-- **Transparency:** Kim qachon diplom berganini tranzaksiyalar tarixidan ko'rish mumkin.
+- **Ownership Transfer:** Egalik huquqi qog'ozlarda emas, kriptografik imzolar orqali blokcheynda o'tadi.
+- **Audit Log:** Har bir manzil o'zgarishi `productHistory` massiviga abadiy yoziladi.
+- **Security:** Hozirgi egasidan boshqa hech kim mahsulot statusini yangilashga huquqi yo'q.
 
 <!-- slide -->
-# Slayd 4: Jonli Demo va Yakun
-Bugun biz real vaqtda:
-- Yangi diplom "Mint" qildik.
-- ID orqali uni blokcheyndan qidirib topdik.
-- Talaba profilida ularni namoyish etdik.
+# Slayd 4: Yakuniy Xulosa
+LogisticsChain — bu ta'minot zanjirini raqamli va ishonchli asrga olib chiquvchi yechimdir.
 
 *E'tiboringiz uchun rahmat!*
 ````

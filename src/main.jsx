@@ -4,7 +4,7 @@ import App from './App.jsx'
 import './styles.css'
 import { createWeb3Modal, defaultConfig } from '@web3modal/ethers/react'
 
-const projectId = 'b59a64f7c00f723908f0a3587b1c19d4' // Demo Project ID
+const projectId = 'b59a64f7c00f723908f0a3587b1c19d4'
 
 const mainnet = {
   chainId: 1,
@@ -23,8 +23,8 @@ const sepolia = {
 }
 
 const metadata = {
-  name: 'EduChain',
-  description: 'Blockchain Diploma Verification System',
+  name: 'LogisticsChain',
+  description: 'Blockchain Logistics & Supply Chain Tracker',
   url: 'https://mohigul.uz',
   icons: ['https://avatars.githubusercontent.com/u/37784886']
 }

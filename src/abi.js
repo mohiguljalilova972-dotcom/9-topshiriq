@@ -2,12 +2,17 @@ export const contractABI = [
 	{
 		"inputs": [
 			{
-				"internalType": "address",
-				"name": "_university",
-				"type": "address"
+				"internalType": "string",
+				"name": "_name",
+				"type": "string"
+			},
+			{
+				"internalType": "string",
+				"name": "_initialLocation",
+				"type": "string"
 			}
 		],
-		"name": "addUniversity",
+		"name": "createProduct",
 		"outputs": [],
 		"stateMutability": "nonpayable",
 		"type": "function"
@@ -15,12 +20,17 @@ export const contractABI = [
 	{
 		"inputs": [
 			{
+				"internalType": "uint256",
+				"name": "_id",
+				"type": "uint256"
+			},
+			{
 				"internalType": "address",
-				"name": "_employer",
+				"name": "_newOwner",
 				"type": "address"
 			}
 		],
-		"name": "grantAccess",
+		"name": "transferOwnership",
 		"outputs": [],
 		"stateMutability": "nonpayable",
 		"type": "function"
@@ -28,32 +38,22 @@ export const contractABI = [
 	{
 		"inputs": [
 			{
-				"internalType": "address",
-				"name": "_student",
-				"type": "address"
+				"internalType": "uint256",
+				"name": "_id",
+				"type": "uint256"
+			},
+			{
+				"internalType": "uint8",
+				"name": "_status",
+				"type": "uint8"
 			},
 			{
 				"internalType": "string",
-				"name": "_studentName",
-				"type": "string"
-			},
-			{
-				"internalType": "string",
-				"name": "_uniName",
-				"type": "string"
-			},
-			{
-				"internalType": "string",
-				"name": "_degree",
-				"type": "string"
-			},
-			{
-				"internalType": "string",
-				"name": "_major",
+				"name": "_location",
 				"type": "string"
 			}
 		],
-		"name": "issueDiploma",
+		"name": "updateStatus",
 		"outputs": [],
 		"stateMutability": "nonpayable",
 		"type": "function"
@@ -61,62 +61,37 @@ export const contractABI = [
 	{
 		"inputs": [
 			{
-				"internalType": "address",
-				"name": "_student",
-				"type": "address"
+				"internalType": "uint256",
+				"name": "_id",
+				"type": "uint256"
 			}
 		],
-		"name": "getStudentDiplomas",
+		"name": "getProductHistory",
 		"outputs": [
 			{
 				"components": [
 					{
-						"internalType": "uint256",
-						"name": "id",
-						"type": "uint256"
-					},
-					{
 						"internalType": "address",
-						"name": "student",
+						"name": "owner",
 						"type": "address"
 					},
 					{
-						"internalType": "string",
-						"name": "studentName",
-						"type": "string"
+						"internalType": "uint8",
+						"name": "status",
+						"type": "uint8"
 					},
 					{
 						"internalType": "string",
-						"name": "universityName",
-						"type": "string"
-					},
-					{
-						"internalType": "string",
-						"name": "degree",
-						"type": "string"
-					},
-					{
-						"internalType": "string",
-						"name": "major",
+						"name": "location",
 						"type": "string"
 					},
 					{
 						"internalType": "uint256",
-						"name": "issueDate",
+						"name": "timestamp",
 						"type": "uint256"
-					},
-					{
-						"internalType": "bool",
-						"name": "isVerified",
-						"type": "bool"
-					},
-					{
-						"internalType": "address",
-						"name": "issuedBy",
-						"type": "address"
 					}
 				],
-				"internalType": "struct EduChain.Diploma[]",
+				"internalType": "struct SupplyChain.AuditTrail[]",
 				"name": "",
 				"type": "tuple[]"
 			}
@@ -132,7 +107,7 @@ export const contractABI = [
 				"type": "uint256"
 			}
 		],
-		"name": "verifyDiploma",
+		"name": "verifyProduct",
 		"outputs": [
 			{
 				"components": [
@@ -142,49 +117,44 @@ export const contractABI = [
 						"type": "uint256"
 					},
 					{
+						"internalType": "string",
+						"name": "name",
+						"type": "string"
+					},
+					{
 						"internalType": "address",
-						"name": "student",
+						"name": "manufacturer",
 						"type": "address"
 					},
 					{
-						"internalType": "string",
-						"name": "studentName",
-						"type": "string"
+						"internalType": "address",
+						"name": "currentOwner",
+						"type": "address"
+					},
+					{
+						"internalType": "uint8",
+						"name": "status",
+						"type": "uint8"
 					},
 					{
 						"internalType": "string",
-						"name": "universityName",
-						"type": "string"
-					},
-					{
-						"internalType": "string",
-						"name": "degree",
-						"type": "string"
-					},
-					{
-						"internalType": "string",
-						"name": "major",
+						"name": "location",
 						"type": "string"
 					},
 					{
 						"internalType": "uint256",
-						"name": "issueDate",
+						"name": "timestamp",
 						"type": "uint256"
-					},
-					{
-						"internalType": "bool",
-						"name": "isVerified",
-						"type": "bool"
-					},
-					{
-						"internalType": "address",
-						"name": "issuedBy",
-						"type": "address"
 					}
 				],
-				"internalType": "struct EduChain.Diploma",
+				"internalType": "struct SupplyChain.Product",
 				"name": "",
 				"type": "tuple"
+			},
+			{
+				"internalType": "bool",
+				"name": "",
+				"type": "bool"
 			}
 		],
 		"stateMutability": "view",
@@ -192,4 +162,4 @@ export const contractABI = [
 	}
 ];
 
-export const contractAddress = "0xYourEduContractAddressHere";
+export const contractAddress = "0xYourLogisticsContractAddressHere";
